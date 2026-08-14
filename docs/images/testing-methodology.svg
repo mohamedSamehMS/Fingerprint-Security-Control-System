@@ -1,0 +1,58 @@
+<svg viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="460" fill="#ffffff"/>
+  <text x="500" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Testing Methodology</text>
+  <text x="500" y="57" text-anchor="middle" font-size="12" fill="#64748b">Every subsystem was proven in simulation before a single wire was soldered</text>
+
+  <!-- Stage 1 -->
+  <rect x="40" y="100" width="270" height="200" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="175" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">1 · Proteus Simulation</text>
+  <line x1="70" y1="142" x2="280" y2="142" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="60" y="165" font-size="11" fill="#1e40af">• Full schematic: ATmega32,</text>
+  <text x="76" y="180" font-size="11" fill="#1e40af">LCD, buttons, LEDs, buzzer</text>
+  <text x="60" y="200" font-size="11" fill="#1e40af">• Dummy R307 stand-in</text>
+  <text x="76" y="215" font-size="11" fill="#1e40af">(sensor not yet available)</text>
+  <text x="60" y="235" font-size="11" fill="#1e40af">• FSM, menus, EEPROM logic</text>
+  <text x="76" y="250" font-size="11" fill="#1e40af">validated end-to-end</text>
+  <text x="60" y="270" font-size="11" fill="#1e40af">• Fast iteration on bugs before</text>
+  <text x="76" y="285" font-size="11" fill="#1e40af">any hardware risk</text>
+
+  <line x1="310" y1="200" x2="360" y2="200" stroke="#334155" stroke-width="2" marker-end="url(#arrow3)"/>
+
+  <!-- Stage 2 -->
+  <rect x="365" y="100" width="270" height="200" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="500" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">2 · Smart Dummy Sensor</text>
+  <line x1="395" y1="142" x2="605" y2="142" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="385" y="165" font-size="11" fill="#5b21b6">• A second simulated MCU built</text>
+  <text x="401" y="180" font-size="11" fill="#5b21b6">purpose-built to speak the R307's</text>
+  <text x="401" y="195" font-size="11" fill="#5b21b6">real binary UART protocol</text>
+  <text x="385" y="215" font-size="11" fill="#5b21b6">• Verified checksum logic and</text>
+  <text x="401" y="230" font-size="11" fill="#5b21b6">packet-length math (the "+3"</text>
+  <text x="401" y="245" font-size="11" fill="#5b21b6">framing bug was caught here)</text>
+  <text x="385" y="265" font-size="11" fill="#5b21b6">• De-risked protocol work before</text>
+  <text x="401" y="280" font-size="11" fill="#5b21b6">the physical sensor arrived</text>
+
+  <line x1="635" y1="200" x2="685" y2="200" stroke="#334155" stroke-width="2" marker-end="url(#arrow3)"/>
+
+  <!-- Stage 3 -->
+  <rect x="690" y="100" width="270" height="200" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="825" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#14532d">3 · Real Hardware</text>
+  <line x1="720" y1="142" x2="930" y2="142" stroke="#bbf7d0" stroke-width="1"/>
+  <text x="710" y="165" font-size="11" fill="#166534">• Real ATmega32 + physical</text>
+  <text x="726" y="180" font-size="11" fill="#166534">R307 sensor, EEPROM, servo</text>
+  <text x="710" y="200" font-size="11" fill="#166534">• Surfaced sim-only-invisible bugs:</text>
+  <text x="726" y="215" font-size="11" fill="#166534">16MHz vs 8MHz clock mismatch,</text>
+  <text x="726" y="230" font-size="11" fill="#166534">JTAG fuse pin lock (PC2–PC5)</text>
+  <text x="710" y="250" font-size="11" fill="#166534">• Final defended build: ~43% flash,</text>
+  <text x="726" y="265" font-size="11" fill="#166534">~31% SRAM, confirmed via .map/.elf</text>
+
+  <rect x="40" y="330" width="920" height="100" rx="8" fill="#fafafa" stroke="#e2e8f0"/>
+  <text x="60" y="356" font-size="12" font-weight="700" fill="#334155">Why this order mattered</text>
+  <text x="60" y="378" font-size="11" fill="#475569">Logic and protocol bugs are cheap to find and fix in simulation — expensive to debug on physical hardware with a scope and a</text>
+  <text x="60" y="396" font-size="11" fill="#475569">multimeter. Structuring the build this way meant the only bugs left to hit at the hardware stage were genuinely hardware-specific</text>
+  <text x="60" y="414" font-size="11" fill="#475569">ones (clock source, fuse configuration) — not application logic, which had already been proven correct twice over.</text>
+</svg>

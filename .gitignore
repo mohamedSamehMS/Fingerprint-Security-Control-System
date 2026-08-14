@@ -1,0 +1,18 @@
+# Eclipse / AVR-Eclipse build output
+Debug/
+Release/
+*.o
+*.d
+*.elf
+*.hex
+*.lss
+*.map
+
+# Eclipse project metadata
+.cproject
+.project
+.settings/
+
+# OS cruft
+.DS_Store
+Thumbs.db

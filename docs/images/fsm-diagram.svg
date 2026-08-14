@@ -1,0 +1,96 @@
+<svg viewBox="0 0 1000 780" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="780" fill="#ffffff"/>
+  <text x="500" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Core State Machine — Simplified View</text>
+  <text x="500" y="54" text-anchor="middle" font-size="12" fill="#64748b">16 states grouped into 7 functional clusters. Full transition table lives in APP_StateMachine.c</text>
+
+  <!-- IDLE -->
+  <rect x="400" y="80" width="200" height="60" rx="30" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="500" y="105" text-anchor="middle" font-size="13" font-weight="700">IDLE</text>
+  <text x="500" y="122" text-anchor="middle" font-size="10.5" fill="#475569">Scan Finger...</text>
+
+  <!-- IDLE -> ALARM (failure) -->
+  <line x1="400" y1="105" x2="270" y2="105" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow2)"/>
+  <text x="335" y="95" text-anchor="middle" font-size="10" fill="#dc2626">3 failed scans</text>
+
+  <!-- ALARM -->
+  <rect x="60" y="80" width="210" height="60" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="165" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">ALARM</text>
+  <text x="165" y="122" text-anchor="middle" font-size="10.5" fill="#991b1b">Buzzer on · idle timer paused</text>
+
+  <!-- ALARM -> PIN ENTRY -->
+  <line x1="165" y1="140" x2="165" y2="182" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <!-- PIN ENTRY -->
+  <rect x="60" y="184" width="210" height="60" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="165" y="209" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">PIN ENTRY</text>
+  <text x="165" y="226" text-anchor="middle" font-size="10.5" fill="#991b1b">4-digit Admin PIN, 3 tries</text>
+
+  <!-- PIN ENTRY -> back to idle -->
+  <line x1="165" y1="244" x2="165" y2="286" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow2)"/>
+  <text x="200" y="269" font-size="10" fill="#16a34a">correct</text>
+
+  <rect x="40" y="288" width="250" height="60" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="165" y="313" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532d">CLEAR &amp; RETURN</text>
+  <text x="165" y="330" text-anchor="middle" font-size="10" fill="#166534">alarm cleared, timer resumes</text>
+
+  <!-- back to idle -> IDLE (long curved return) -->
+  <path d="M 290 318 C 340 318, 340 105, 398 105" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow2)"/>
+
+  <!-- IDLE -> DASHBOARD (success) -->
+  <line x1="500" y1="140" x2="500" y2="182" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow2)"/>
+  <text x="540" y="165" font-size="10.5" fill="#16a34a">match found</text>
+
+  <!-- DASHBOARD -->
+  <rect x="390" y="184" width="220" height="65" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="500" y="209" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">DASHBOARD</text>
+  <text x="500" y="226" text-anchor="middle" font-size="10.5" fill="#166534">Authenticated, greet by name</text>
+  <text x="500" y="240" text-anchor="middle" font-size="9.5" fill="#166534">BACK = logout, devices off</text>
+
+  <!-- DASHBOARD -> CONTROL MENU -->
+  <line x1="450" y1="249" x2="465" y2="300" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow2)"/>
+  <!-- DASHBOARD -> SYSTEM MENU -->
+  <line x1="580" y1="249" x2="775" y2="300" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- CONTROL MENU -->
+  <rect x="340" y="302" width="260" height="70" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="470" y="326" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3730a3">CONTROL MENU</text>
+  <text x="470" y="343" text-anchor="middle" font-size="10.5" fill="#4338ca">Toggle 4 devices</text>
+  <text x="470" y="358" text-anchor="middle" font-size="10.5" fill="#4338ca">Cycle servo 0° / 90° / 180°</text>
+
+  <!-- SYSTEM MENU -->
+  <rect x="650" y="302" width="260" height="70" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="780" y="326" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3730a3">SYSTEM MENU</text>
+  <text x="780" y="343" text-anchor="middle" font-size="10.5" fill="#4338ca">Requires Admin PIN</text>
+  <text x="780" y="358" text-anchor="middle" font-size="10.5" fill="#4338ca">Fingerprint mgmt · Timer settings</text>
+
+  <!-- SYSTEM MENU -> FINGERPRINT MGMT -->
+  <line x1="780" y1="372" x2="780" y2="414" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <rect x="600" y="416" width="360" height="95" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="780" y="440" text-anchor="middle" font-size="12.5" font-weight="700" fill="#713f12">FINGERPRINT MGMT / TIMER SETTINGS</text>
+  <text x="780" y="459" text-anchor="middle" font-size="10.5" fill="#854d0e">Add / Delete / Modify user (arcade text entry)</text>
+  <text x="780" y="475" text-anchor="middle" font-size="10.5" fill="#854d0e">Idle-timeout &amp; alarm-lockout config → EEPROM</text>
+  <text x="780" y="491" text-anchor="middle" font-size="10.5" fill="#854d0e">Ghost-fingerprint cleanup on cancel</text>
+
+  <!-- Legend -->
+  <rect x="40" y="560" width="920" height="130" rx="8" fill="#fafafa" stroke="#e2e8f0"/>
+  <text x="60" y="586" font-size="12" font-weight="700" fill="#334155">Legend</text>
+
+  <line x1="60" y1="606" x2="95" y2="606" stroke="#16a34a" stroke-width="2"/>
+  <text x="102" y="610" font-size="11" fill="#334155">successful transition</text>
+
+  <line x1="300" y1="606" x2="335" y2="606" stroke="#dc2626" stroke-width="2"/>
+  <text x="342" y="610" font-size="11" fill="#334155">failure / security path</text>
+
+  <line x1="560" y1="606" x2="595" y2="606" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="602" y="610" font-size="11" fill="#334155">return / logout path</text>
+
+  <text x="60" y="634" font-size="10.5" fill="#64748b">This diagram groups the FSM's 16 discrete states into 7 functional clusters for readability.</text>
+  <text x="60" y="652" font-size="10.5" fill="#64748b">Every arrow corresponds to a real transition in the code; sub-states within a cluster (e.g. individual</text>
+  <text x="60" y="670" font-size="10.5" fill="#64748b">arcade text-entry character states) are collapsed into their parent box for clarity.</text>
+</svg>
